@@ -1,0 +1,20 @@
+name: Validate Incident Compass
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Verify static assets
+        run: node -e "const fs=require('fs'); for(const f of ['index.html','styles.css','app.js','README.md']) if(!fs.existsSync(f)) throw new Error('Missing '+f); console.log('Incident Compass validation passed')"
